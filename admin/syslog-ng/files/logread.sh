@@ -57,13 +57,13 @@ else
 				exit 0
 				;;
 			-f)
-				tail -f "${logfile}"
+				tail -n 0 -F "${logfile}"
 				exit 0
 				;;
 			-fe)
 				shift
 				pattern="${1}"
-				tail -f "${logfile}" | grep -E "${pattern}"
+				tail -n 0 -F "${logfile}" | grep -E "${pattern}"
 				exit 0
 				;;
 			-h|*)
